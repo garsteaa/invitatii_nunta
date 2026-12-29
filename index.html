@@ -426,7 +426,7 @@
         <p id="successText" class="text-sm text-charcoal/75"></p>
       </div>
       <div id="rsvp-error" class="rsvp-error hidden">
-        Nu se primește de trimis cererea. Vă rugăm să încercați din nou.
+        Nu se primește de trimis confirmarea. Vă rugăm să încercați din nou.
       </div>
     </div>
   </section>
@@ -545,31 +545,37 @@
           successText.textContent = `Ne pare rău că nu puteți fi alături de noi, dar vă mulțumim că ne-ați anunțat și vă purtăm cu drag în gând.`;
         }
 
-        // Readuce butonul la forma inițială
-        submitBtn.disabled = false;
-        btnText.classList.remove("hidden");
-        btnLoader.classList.add("hidden");
+        //Add success notification
+        rsvpSuccess.classList.remove("hidden");
+        rsvpSuccess.scrollIntoView({behavior: "smooth", block: "center"});
 
+        //then remove it after 5 sec
+        clearTimeout(hideRsvpTimer);
+        hideRsvpTimer = setTimeout(() => {
+          rsvpSuccess.classList.add('hidden');
+        }, 5000)
       } catch (err) {
+        
         console.log(err)
+        //show error notification
         rsvpError.classList.remove("hidden");
         rsvpError.scrollIntoView({behavior: "smooth", block: "center"});
 
+        //then remove error notification
         clearTimeout(hideErrorTimer);
         hideErrorTimer = setTimeout(() => {
           rsvpError.classList.add("hidden");
         }, 6000);
       }
 
+      //reset form and containers
       rsvpForm.reset();
       persoaneContainer.classList.remove("hidden");
-      rsvpSuccess.classList.remove("hidden");
-      rsvpSuccess.scrollIntoView({behavior: "smooth", block: "center"});
 
-      clearTimeout(hideRsvpTimer);
-      hideRsvpTimer = setTimeout(() => {
-        rsvpSuccess.classList.add('hidden');
-      }, 3000)
+      // Readuce butonul la forma inițială
+      submitBtn.disabled = false;
+      btnText.classList.remove("hidden");
+      btnLoader.classList.add("hidden");
     });
   </script>
 </body>
